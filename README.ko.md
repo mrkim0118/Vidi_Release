@@ -69,32 +69,6 @@ mp4, mkv, avi, mov, wmv, flv, webm, mpeg/mpg, m4v, 3gp, ts/mts/m2ts, ogv, vob, a
 | 최근 파일과 이어보기 위치 | `%AppData%\Vidiesume.txt` |
 | 화면 캡처 | `사진\Vidi Captures` (기본값, 변경 가능) |
 
-## 소스에서 빌드
-
-.NET 8 SDK가 필요합니다.
-
-### 빌드
-
-```powershell
-dotnet build Vidi.csproj
-```
-
-### 테스트
-
-```powershell
-dotnet run --project Vidi.Tests
-```
-
-### 배포
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\Build-Installer.ps1
-```
-
-이 스크립트는 앱을 `artifacts\publish`에 게시하고(.NET 런타임 포함, PDB 제외) `Vidi.exe`를 `CN=Manggdy` 인증서로 서명한 뒤, [Inno Setup 6](https://jrsoftware.org/isinfo.php)로 `artifacts\installer\Vidi-Setup-<버전>.exe`를 만듭니다. 버전은 `Vidi.csproj`의 `<Version>`을 씁니다. 인증서 없이 빌드하려면 `-NoSign`을 붙입니다.
-
-설치가 끝나면 설치 프로그램이 로그인한 사용자 권한으로 `Vidi.exe --register`를 실행해 "연결 프로그램" 항목과 시작 시 VLC 미리 준비를 등록하고, 제거할 때는 `Vidi.exe --unregister`를 실행합니다.
-
 ## 프로젝트 구조
 
 | 경로 | 내용 |

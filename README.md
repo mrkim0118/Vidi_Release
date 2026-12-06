@@ -69,32 +69,6 @@ mp4, mkv, avi, mov, wmv, flv, webm, mpeg/mpg, m4v, 3gp, ts/mts/m2ts, ogv, vob, a
 | Recent files and resume positions | `%AppData%\Vidiesume.txt` |
 | Frame captures | `Pictures\Vidi Captures` (default, changeable) |
 
-## Build from Source
-
-Requires the .NET 8 SDK.
-
-### Build
-
-```powershell
-dotnet build Vidi.csproj
-```
-
-### Test
-
-```powershell
-dotnet run --project Vidi.Tests
-```
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\Build-Installer.ps1
-```
-
-The script publishes the app (self-contained, without PDB files) to `artifacts\publish`, signs `Vidi.exe` with the `CN=Manggdy` certificate, and builds `artifacts\installer\Vidi-Setup-<version>.exe` with [Inno Setup 6](https://jrsoftware.org/isinfo.php). The version comes from `<Version>` in `Vidi.csproj`. Pass `-NoSign` to build without a certificate.
-
-After installing, setup runs `Vidi.exe --register` as the signed-in user to add the "Open with" entry and the startup VLC warm-up; uninstall runs `Vidi.exe --unregister`.
-
 ## Project Layout
 
 | Path | Contents |
